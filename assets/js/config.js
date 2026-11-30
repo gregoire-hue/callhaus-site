@@ -20,7 +20,7 @@ window.HAUS = {
     { client: "Mount to Coast", title: "European team (training camp)", type: "Race / Event", year: "2026", image: "media/work/mount-to-coast-camp.jpg" },
     { client: "Bandit Running", title: "United in Motion", type: "Campaign", year: "2025", clip: "media/work/united-in-motion.mp4", image: "media/work/united-in-motion.jpg" },
     { client: "Salomon", title: "Tsaigu 2025 Week Recap", type: "Race recap", year: "2025", clip: "media/work/tsaigu-2025.mp4", image: "media/work/tsaigu-2025.jpg" },
-    { client: "Afends", title: "Eolienne", type: "Social media campaign", year: "2025", image: "media/work/eolienne.jpg" },
+    { client: "Afends", title: "Eolienne", type: "Social media campaign", year: "2025", clip: "media/work/eolienne.mp4", image: "media/work/eolienne.jpg" },
     { client: "Skyrunner World Series", title: "Climbathlon (Malaysia)", type: "Race / Event", year: "", image: "media/work/climbathlon.jpg" },
     { client: "VJ Shoes", title: "VJ Ultra 3 launch campaign", type: "Commercial / Campaign", year: "", image: "media/work/vj-ultra-3.jpg" },
     { client: "Outopia", title: "Athlete presentation", type: "", year: "", image: "media/work/outopia.jpg" },
