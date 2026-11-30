@@ -5,7 +5,7 @@
 
 window.HAUS = {
   /* Bump on every change to media files so browsers and the CDN fetch the new ones */
-  version: "20261130e",
+  version: "20261130f",
 
   hero: {
     desktop: "media/reel-desktop.mp4",
