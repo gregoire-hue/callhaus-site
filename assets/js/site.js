@@ -4,7 +4,7 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var data = window.HAUS || { projects: [] };
 
-  function url(path) { return root + path; }
+  function url(path) { return root + path + (data.version ? "?v=" + data.version : ""); }
 
   /* Small-screen menu: only shown by CSS when the links don't fit */
   var menuButton = document.querySelector(".menu-button");

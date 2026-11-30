@@ -4,6 +4,9 @@
    media: a short .mp4 clip (plays on hover) and/or a .jpg (still or poster). */
 
 window.HAUS = {
+  /* Bump on every change to media files so browsers and the CDN fetch the new ones */
+  version: "20261130b",
+
   hero: {
     desktop: "media/reel-desktop.mp4",
     mobile: "media/reel-mobile.mp4",
