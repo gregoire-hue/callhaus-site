@@ -71,7 +71,11 @@
         '<div class="row"><span>Client: ' + esc(p.client) + '</span><span>' + esc(p.year) + '</span></div>' +
         '<div class="title">Title: ' + esc(p.title) + '</div>' +
         (p.type ? '<div>Type: ' + esc(p.type) + '</div>' : '');
-      a.addEventListener("click", function (e) { e.preventDefault(); });
+      a.setAttribute("aria-haspopup", "dialog");
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (small.matches) openPopup(i);
+      });
       a.addEventListener("mouseenter", function () { show(i); });
       a.addEventListener("focus", function () { show(i); });
       li.appendChild(a);
@@ -79,26 +83,57 @@
     });
 
     var current = -1;
-    function show(i) {
-      if (!frame || i === current) return;
-      current = i;
-      var p = data.projects[i];
-      frame.innerHTML = "";
+    function fill(target, p) {
+      target.innerHTML = "";
       if (p.clip && !reduceMotion) {
         var v = document.createElement("video");
         v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
         v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
         if (p.image) v.poster = url(p.image);
         v.src = url(p.clip);
-        frame.appendChild(v);
+        target.appendChild(v);
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
       } else if (p.image) {
         var img = document.createElement("img");
         img.src = url(p.image); img.alt = "";
-        frame.appendChild(img);
+        target.appendChild(img);
       }
+    }
+    function show(i) {
+      if (!frame || i === current) return;
+      current = i;
+      var p = data.projects[i];
+      fill(frame, p);
       if (capClient) capClient.textContent = p.client;
       if (capYear) capYear.textContent = p.year;
+    }
+
+    /* Small screens: tap a project to open it in a popup */
+    var small = window.matchMedia("(max-width: 900px)");
+    var popup = document.querySelector(".work-popup");
+    var popFrame = popup && popup.querySelector(".work-popup-frame");
+    var opener = null;
+    function openPopup(i) {
+      if (!popup || !popup.showModal) return;
+      var p = data.projects[i];
+      opener = list.querySelectorAll(".work-entry")[i];
+      fill(popFrame, p);
+      popup.querySelector(".client").textContent = p.client;
+      popup.querySelector(".year").textContent = p.year;
+      popup.querySelector(".title").textContent = p.title;
+      popup.setAttribute("aria-label", p.client + ", " + p.title);
+      document.documentElement.classList.add("popup-open");
+      popup.showModal();
+    }
+    if (popup) {
+      popup.querySelector(".work-popup-close").addEventListener("click", function () { popup.close(); });
+      popup.addEventListener("click", function (e) { if (e.target === popup) popup.close(); });
+      popup.addEventListener("close", function () {
+        popFrame.innerHTML = "";
+        document.documentElement.classList.remove("popup-open");
+        if (opener) opener.focus({ preventScroll: true });
+      });
+      small.addEventListener("change", function () { if (!small.matches && popup.open) popup.close(); });
     }
     if (window.matchMedia("(min-width: 901px)").matches && data.projects.length) show(0);
   }

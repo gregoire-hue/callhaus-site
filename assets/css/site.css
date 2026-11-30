@@ -158,6 +158,31 @@ img, video { display: block; }
   .work-entry .title { margin-top: 16px; }
 }
 
+/* Work: tap-to-preview popup (phones and small tablets) */
+.work-popup {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0 20px; border: 0; box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.94); color: var(--white);
+}
+.work-popup[open] { display: flex; flex-direction: column; justify-content: center; }
+.work-popup::backdrop { background: transparent; }
+.work-popup-close {
+  position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px;
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  padding: 0; background: none; border: 0; cursor: pointer;
+}
+.work-popup-close:hover { opacity: 0.6; }
+.work-popup figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.work-popup-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--black); }
+.work-popup-frame img, .work-popup-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.work-popup figcaption {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: var(--size-list); line-height: 1.6; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.work-popup figcaption .row { display: flex; justify-content: space-between; gap: 16px; }
+.work-popup figcaption .title { color: rgba(255, 255, 255, 0.6); }
+html.popup-open { overflow: hidden; }
+
 /* About */
 .about { padding: clamp(64px, 8vw, 120px) var(--pad) var(--pad); display: flex; flex-direction: column; gap: 96px; }
 .statement {
